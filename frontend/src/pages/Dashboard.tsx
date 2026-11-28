@@ -1,0 +1,91 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { useApi, type InterviewSummary } from '../api';
+import { ErrorBanner, InfoBanner } from '../components/Layout';
+
+const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+
+export default function Dashboard() {
+  const [waking, setWaking] = useState(false);
+  const onWaking = useCallback(() => setWaking(true), []);
+  const api = useApi(onWaking);
+  const [interviews, setInterviews] = useState<InterviewSummary[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    api
+      .listInterviews()
+      .then((r) => setInterviews(r.interviews))
+      .catch((e: Error) => setError(e.message))
+      .finally(() => setWaking(false));
+  }, [api]);
+
+  const chartData = (interviews ?? [])
+    .filter((i) => i.status === 'completed' && i.overallScore !== null)
+    .reverse()
+    .map((i) => ({ date: fmtDate(i.createdAt), score: i.overallScore, label: `${i.company} · ${i.role}` }));
+
+  return (
+    <div>
+      <div className="mb-6 flex items-center justify-between">
+        <h1 className="text-2xl font-semibold">Your interviews</h1>
+        <Link to="/new" className="rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700">
+          Start new interview
+        </Link>
+      </div>
+
+      <InfoBanner message={waking ? 'Waking up the database… this takes a few seconds after a quiet period.' : null} />
+      <ErrorBanner message={error} />
+
+      {chartData.length > 0 && (
+        <section className="mb-8 rounded-xl border border-slate-200 bg-white p-5">
+          <h2 className="mb-3 font-medium">Score over time</h2>
+          <div className="h-56">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={chartData} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="date" fontSize={12} />
+                <YAxis domain={[0, 10]} fontSize={12} />
+                <Tooltip formatter={(v) => [`${v}/10`, 'Score']} labelFormatter={(_, p) => p?.[0]?.payload?.label ?? ''} />
+                <Line type="monotone" dataKey="score" stroke="#4f46e5" strokeWidth={2} dot={{ r: 4 }} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        </section>
+      )}
+
+      {interviews === null && !error && <p className="text-slate-500">Loading…</p>}
+      {interviews?.length === 0 && (
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-600">
+          No interviews yet. Start your first one to see your progress here.
+        </div>
+      )}
+
+      <ul className="space-y-3">
+        {interviews?.map((i) => (
+          <li key={i.id}>
+            <Link
+              to={i.status === 'completed' ? `/results/${i.id}` : `/interview/${i.id}`}
+              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300"
+            >
+              <div>
+                <div className="font-medium">
+                  {i.role} · {i.company}
+                </div>
+                <div className="text-sm text-slate-500">{fmtDate(i.createdAt)}</div>
+              </div>
+              {i.status === 'completed' ? (
+                <span className="rounded-full bg-indigo-50 px-3 py-1 text-sm font-semibold text-indigo-700">
+                  {i.overallScore ?? '–'}/10
+                </span>
+              ) : (
+                <span className="rounded-full bg-amber-50 px-3 py-1 text-sm text-amber-800">Resume</span>
+              )}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
