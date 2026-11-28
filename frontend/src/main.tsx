@@ -13,7 +13,7 @@ const oidcConfig = {
   redirect_uri: `${window.location.origin}/`,
   post_logout_redirect_uri: `${window.location.origin}/`,
   response_type: 'code',
-  scope: 'openid email profile',
+  scope: 'openid email',
   // Remove ?code=...&state=... from the address bar after sign-in.
   onSigninCallback: () => window.history.replaceState({}, document.title, window.location.pathname),
 };
