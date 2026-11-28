@@ -5,7 +5,9 @@ AI voice mock interviews tailored to your resume and the job posting.
 ```
 mockmate/
 ├── backend/    Lambda (TypeScript, bundled with esbuild into dist/index.mjs)
-└── frontend/   React + Vite SPA (deployed to the S3 bucket leishaaf.live)
+├── frontend/   React + Vite SPA (deployed to the S3 bucket leishaaf.live)
+├── db/         schema.sql: Aurora PostgreSQL tables + fallback question bank
+└── docs/       Setup notes for the AWS + Cloudflare infrastructure (created in the consoles)
 ```
 
 ## Backend (Lambda `mockmate-api`, us-east-2)
