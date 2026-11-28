@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { config } from '../config';
 
 export function signOut(auth: ReturnType<typeof useAuth>) {
-  const logoutUri = `${window.location.origin}/`;
+  const logoutUri = window.location.origin; // must exactly match a Cognito "Allowed sign-out URL"
   auth.removeUser().finally(() => {
     // Ends the Cognito session too, so the next sign-in shows the login page.
     window.location.href = `${config.cognitoDomain}/logout?client_id=${config.cognitoClientId}&logout_uri=${encodeURIComponent(logoutUri)}`;

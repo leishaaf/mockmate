@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useAuth } from 'react-oidc-context';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
@@ -10,10 +11,18 @@ import Results from './pages/Results';
 export default function App() {
   const auth = useAuth();
 
+  // After a failed sign-in the address bar still holds ?code=/?error=&state=. Clear it so a refresh
+  // or the back button doesn't replay an old, already-used sign-in response.
+  useEffect(() => {
+    if (auth.error && window.location.search) window.history.replaceState({}, document.title, window.location.pathname);
+  }, [auth.error]);
+
   if (auth.isLoading) {
     return <div className="grid min-h-screen place-items-center text-slate-500">Loading…</div>;
   }
-  if (auth.error) {
+  // "No matching state" just means an old sign-in response was replayed; treat it as signed out.
+  const staleResponse = auth.error?.message.includes('No matching state');
+  if (auth.error && !staleResponse) {
     return (
       <div className="grid min-h-screen place-items-center px-4 text-center">
         <div>

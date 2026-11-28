@@ -10,8 +10,8 @@ import './index.css';
 const oidcConfig = {
   authority: config.cognitoAuthority,
   client_id: config.cognitoClientId,
-  redirect_uri: `${window.location.origin}/`,
-  post_logout_redirect_uri: `${window.location.origin}/`,
+  redirect_uri: window.location.origin, // must exactly match a Cognito "Allowed callback URL" (no trailing slash)
+  post_logout_redirect_uri: window.location.origin,
   response_type: 'code',
   scope: 'openid email',
   // Remove ?code=...&state=... from the address bar after sign-in.
