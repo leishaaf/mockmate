@@ -80,9 +80,18 @@ export default function Dashboard() {
                   {i.overallScore ?? '–'}/10
                 </span>
               ) : (
-                <span className="rounded-full bg-amber-50 px-3 py-1 text-sm text-amber-800">Resume</span>
+                <span className="rounded-full bg-amber-50 px-3 py-1 text-sm font-medium text-amber-800">In progress</span>
               )}
             </Link>
+            {i.status !== 'completed' && (
+              <Link
+                to={`/interview/${i.id}`}
+                aria-label={`Resume: ${i.role} at ${i.company}`}
+                className="flex items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-amber-800 hover:border-amber-300 hover:bg-amber-50"
+              >
+                Resume
+              </Link>
+            )}
             {i.status === 'completed' && (
               <Link
                 to={`/new?from=${i.id}`}
