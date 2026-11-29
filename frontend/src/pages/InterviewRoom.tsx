@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useApi, type Question } from '../api';
 import { ErrorBanner, InfoBanner } from '../components/Layout';
 import {
@@ -122,6 +122,12 @@ export default function InterviewRoom() {
 
   return (
     <div className="mx-auto max-w-2xl">
+      <div className="mb-4 flex items-center justify-between text-sm">
+        <Link to="/" className="text-indigo-700 hover:underline">
+          ← Back to dashboard
+        </Link>
+        <span className="text-slate-500">Answers are saved. Resume any time.</span>
+      </div>
       <InfoBanner message={info} />
       <ErrorBanner message={error ?? speech.error} />
 
