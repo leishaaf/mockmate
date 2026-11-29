@@ -52,7 +52,7 @@ export default function Results() {
             <h1 className="text-2xl font-semibold">
               {data.role} · {data.company}
             </h1>
-            <p className="text-sm text-slate-500">{new Date(data.createdAt).toLocaleString()}</p>
+            <p className="text-sm text-slate-500">{new Date(data.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</p>
           </div>
           <div className="rounded-xl bg-indigo-600 px-5 py-3 text-center text-white">
             <div className="text-xs uppercase opacity-80">Overall</div>

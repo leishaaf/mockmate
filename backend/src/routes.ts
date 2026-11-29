@@ -1,7 +1,7 @@
 // Route handlers for the MockMate REST API.
 import { randomUUID } from 'node:crypto';
 import { evaluateAnswer, generateQuestions, QUESTION_PLAN, summarizeInterview, type Category } from './ai.js';
-import { one, p, query } from './db.js';
+import { isoUtc, one, p, query } from './db.js';
 import { synthesize } from './speech.js';
 import { createUploadUrl, extractResumeText } from './storage.js';
 import { verifyTurnstile } from './turnstile.js';
@@ -198,8 +198,8 @@ export async function listInterviews(caller: Caller) {
       role: r.role,
       status: r.status,
       overallScore: num(r.overall_score),
-      createdAt: r.created_at,
-      completedAt: r.completed_at,
+      createdAt: isoUtc(r.created_at),
+      completedAt: isoUtc(r.completed_at),
     })),
   };
 }
@@ -238,7 +238,7 @@ export async function getInterview(caller: Caller, id: string) {
     status: interview.status,
     overallScore: num(interview.overall_score),
     summary: interview.summary,
-    createdAt: interview.created_at,
+    createdAt: isoUtc(interview.created_at),
     totalQuestions: QUESTION_PLAN.length,
     currentQuestion: current ? toQuestion(current) : null,
     questions: rows.map((r) => ({

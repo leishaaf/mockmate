@@ -2,7 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApi, type Question } from '../api';
 import { ErrorBanner, InfoBanner } from '../components/Layout';
-import { playInterviewerAudio, stopInterviewerAudio, useSpeechRecognition } from '../speech';
+import {
+  getVoiceSpeed,
+  playInterviewerAudio,
+  setVoiceSpeed,
+  SPEED_OPTIONS,
+  stopInterviewerAudio,
+  useSpeechRecognition,
+} from '../speech';
 
 type Phase = 'loading' | 'ready' | 'speaking' | 'waiting' | 'listening' | 'submitting' | 'finishing';
 
@@ -29,6 +36,7 @@ export default function InterviewRoom() {
   const [typing, setTyping] = useState(false);
   const [typedAnswer, setTypedAnswer] = useState('');
   const answerStartedAt = useRef<number>(0);
+  const [speed, setSpeed] = useState(getVoiceSpeed());
 
   // Load the interview and find the current question.
   useEffect(() => {
@@ -131,9 +139,28 @@ export default function InterviewRoom() {
       </div>
 
       <section className="mb-6 rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-2 flex items-center gap-2 text-sm font-medium text-indigo-700">
-          <span className={`inline-block h-2.5 w-2.5 rounded-full ${phase === 'speaking' ? 'animate-pulse bg-indigo-600' : 'bg-slate-300'}`} />
-          Interviewer {phase === 'speaking' && '· speaking'}
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-sm font-medium text-indigo-700">
+            <span className={`inline-block h-2.5 w-2.5 rounded-full ${phase === 'speaking' ? 'animate-pulse bg-indigo-600' : 'bg-slate-300'}`} />
+            Interviewer {phase === 'speaking' && '· speaking'}
+          </div>
+          <div className="flex items-center gap-1 text-xs" role="group" aria-label="Interviewer speaking speed">
+            <span className="mr-1 text-slate-500">Speed</span>
+            {SPEED_OPTIONS.map((s) => (
+              <button
+                key={s}
+                type="button"
+                aria-pressed={speed === s}
+                onClick={() => {
+                  setVoiceSpeed(s);
+                  setSpeed(s);
+                }}
+                className={`rounded-md px-2 py-1 ${speed === s ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
+              >
+                {s}×
+              </button>
+            ))}
+          </div>
         </div>
         <p className="text-xl leading-relaxed">{phase === 'ready' ? 'Ready when you are.' : question?.text}</p>
         {phase === 'waiting' && question && (

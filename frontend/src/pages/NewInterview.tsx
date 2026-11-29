@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { uploadToS3, useApi } from '../api';
 import { ErrorBanner, InfoBanner } from '../components/Layout';
 import { Turnstile, type TurnstileHandle } from '../components/Turnstile';
@@ -62,6 +62,9 @@ export default function NewInterview() {
 
   return (
     <div className="mx-auto max-w-2xl">
+      <Link to="/" className="mb-4 inline-block text-sm text-indigo-700 hover:underline">
+        ← Back to dashboard
+      </Link>
       <h1 className="mb-1 text-2xl font-semibold">New mock interview</h1>
       <p className="mb-6 text-slate-600">5 spoken questions tailored to your resume and this job. About 10 minutes.</p>
 

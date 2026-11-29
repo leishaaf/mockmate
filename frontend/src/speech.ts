@@ -99,14 +99,48 @@ export function useSpeechRecognition() {
   return { listening, transcript, error, start, stop, setTranscript: setFinalText };
 }
 
+// Interviewer speaking speed, remembered per browser.
+export const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5] as const;
+const SPEED_KEY = 'mockmate.voiceSpeed';
+let speed = 1;
+try {
+  const saved = Number(localStorage.getItem(SPEED_KEY));
+  if ((SPEED_OPTIONS as readonly number[]).includes(saved)) speed = saved;
+} catch {
+  /* storage unavailable: keep 1x */
+}
+let currentAudio: HTMLAudioElement | null = null;
+
+export function getVoiceSpeed() {
+  return speed;
+}
+
+export function setVoiceSpeed(value: number) {
+  speed = value;
+  if (currentAudio) currentAudio.playbackRate = value; // applies to a question that is already playing
+  try {
+    localStorage.setItem(SPEED_KEY, String(value));
+  } catch {
+    /* ignore */
+  }
+}
+
 /** Plays the interviewer's voice. Uses Polly audio when available, otherwise the browser's voice. */
 export function playInterviewerAudio(base64Mp3: string | null, text: string): Promise<void> {
+  stopInterviewerAudio();
   return new Promise((resolve) => {
     if (base64Mp3) {
       const audio = new Audio(`data:audio/mpeg;base64,${base64Mp3}`);
-      audio.onended = () => resolve();
-      audio.onerror = () => resolve();
-      audio.play().catch(() => speakWithBrowser(text).then(resolve));
+      audio.playbackRate = speed; // pitch is preserved, so faster or slower still sounds natural
+      currentAudio = audio;
+      const done = () => {
+        if (currentAudio === audio) currentAudio = null;
+        resolve();
+      };
+      audio.onended = done;
+      audio.onerror = done;
+      audio.onpause = done; // stopped early (left the page, replayed)
+      audio.play().catch(() => speakWithBrowser(text).then(done));
       return;
     }
     speakWithBrowser(text).then(resolve);
@@ -117,7 +151,7 @@ function speakWithBrowser(text: string): Promise<void> {
   return new Promise((resolve) => {
     if (!('speechSynthesis' in window)) return resolve();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = 1;
+    utterance.rate = speed;
     utterance.onend = () => resolve();
     utterance.onerror = () => resolve();
     window.speechSynthesis.speak(utterance);
@@ -125,5 +159,9 @@ function speakWithBrowser(text: string): Promise<void> {
 }
 
 export function stopInterviewerAudio() {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
+  }
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 }
