@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && aws s3 sync dist/ s3://leishaaf.live --delete --region us-east-2 && echo 'Uploaded. Now purge the Cloudflare cache.'"
+    "deploy": "npm run build && aws s3 sync dist/ s3://leishaaf.live --delete --region us-east-2 --profile mockmate && echo 'Uploaded. Now purge the Cloudflare cache.'"
   },
   "dependencies": {
     "oidc-client-ts": "^3.1.0",
