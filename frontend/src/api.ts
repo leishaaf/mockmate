@@ -42,6 +42,9 @@ export interface InterviewDetail {
   overallScore: number | null;
   summary: string | null;
   createdAt: string;
+  jobPosting: string;
+  resumeId: string | null;
+  resumeFileName: string | null;
   totalQuestions: number;
   currentQuestion: Question | null;
   questions: (Question & { answer: string | null; feedback: Feedback | null })[];
@@ -97,7 +100,14 @@ export function useApi(onWaking?: () => void) {
         request<{ uploadUrl: string; key: string }>(token, 'POST', '/resumes/upload-url', {}, onWaking),
       saveResume: (key: string, fileName: string) =>
         request<{ resumeId: string; characters: number; preview: string }>(token, 'POST', '/resumes', { key, fileName }, onWaking),
-      createInterview: (input: { resumeId: string; company: string; role: string; jobPosting: string; turnstileToken: string }) =>
+      createInterview: (input: {
+        resumeId: string;
+        company: string;
+        role: string;
+        jobPosting: string;
+        turnstileToken: string;
+        repeatOf?: string;
+      }) =>
         request<{ interviewId: string; source: 'ai' | 'fallback'; question: Question | null }>(token, 'POST', '/interviews', input, onWaking),
       submitAnswer: (id: string, questionId: string, transcript: string, durationSeconds: number) =>
         request<{ graded: boolean; done: boolean; nextQuestion: Question | null }>(

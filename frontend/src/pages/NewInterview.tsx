@@ -1,5 +1,5 @@
-import { useCallback, useRef, useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { uploadToS3, useApi } from '../api';
 import { ErrorBanner, InfoBanner } from '../components/Layout';
 import { Turnstile, type TurnstileHandle } from '../components/Turnstile';
@@ -21,10 +21,35 @@ export default function NewInterview() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // "Practice again": /new?from=<interviewId> prefills the form from an earlier interview.
+  const [params] = useSearchParams();
+  const fromId = params.get('from');
+  const [previousResume, setPreviousResume] = useState<{ id: string; fileName: string | null } | null>(null);
+  const [sameQuestions, setSameQuestions] = useState(true);
+  const [loadingPrevious, setLoadingPrevious] = useState(Boolean(fromId));
+
+  useEffect(() => {
+    if (!fromId) return;
+    api
+      .getInterview(fromId)
+      .then((iv) => {
+        setCompany(iv.company);
+        setRole(iv.role);
+        setJobPosting(iv.jobPosting);
+        if (iv.resumeId) setPreviousResume({ id: iv.resumeId, fileName: iv.resumeFileName });
+      })
+      .catch(() => setError('Could not load your earlier interview. You can still fill in the form.'))
+      .finally(() => {
+        setLoadingPrevious(false);
+        setStatus(null);
+      });
+  }, [api, fromId]);
+  const repeating = Boolean(fromId && !loadingPrevious);
+
   function validate(): string | null {
-    if (!file) return 'Upload your resume (PDF).';
-    if (file.type !== 'application/pdf') return 'Your resume must be a PDF.';
-    if (file.size > MAX_BYTES) return 'Your resume must be 5 MB or smaller.';
+    if (!file && !previousResume) return 'Upload your resume (PDF).';
+    if (file && file.type !== 'application/pdf') return 'Your resume must be a PDF.';
+    if (file && file.size > MAX_BYTES) return 'Your resume must be 5 MB or smaller.';
     if (!company.trim()) return 'Enter the company name.';
     if (!role.trim()) return 'Enter the role.';
     if (jobPosting.trim().length < 50) return 'Paste the full job posting (at least a few sentences).';
@@ -39,15 +64,19 @@ export default function NewInterview() {
     setError(null);
     setBusy(true);
     try {
-      setStatus('Uploading your resume securely…');
-      const { uploadUrl, key } = await api.createUploadUrl();
-      await uploadToS3(uploadUrl, file!);
+      let resumeId = previousResume?.id ?? '';
+      if (file) {
+        setStatus('Uploading your resume securely…');
+        const { uploadUrl, key } = await api.createUploadUrl();
+        await uploadToS3(uploadUrl, file);
 
-      setStatus('Reading your resume…');
-      const { resumeId } = await api.saveResume(key, file!.name);
+        setStatus('Reading your resume…');
+        resumeId = (await api.saveResume(key, file.name)).resumeId;
+      }
 
-      setStatus('Writing questions tailored to you and this job…');
-      const { interviewId } = await api.createInterview({ resumeId, company, role, jobPosting, turnstileToken: token! });
+      const repeatOf = fromId && sameQuestions ? fromId : undefined;
+      setStatus(repeatOf ? 'Setting up the same questions…' : 'Writing questions tailored to you and this job…');
+      const { interviewId } = await api.createInterview({ resumeId, company, role, jobPosting, turnstileToken: token!, repeatOf });
       navigate(`/interview/${interviewId}`);
     } catch (err) {
       setError((err as Error).message);
@@ -65,17 +94,42 @@ export default function NewInterview() {
       <Link to="/" className="mb-4 inline-block text-sm text-indigo-700 hover:underline">
         ← Back to dashboard
       </Link>
-      <h1 className="mb-1 text-2xl font-semibold">New mock interview</h1>
+      <h1 className="mb-1 text-2xl font-semibold">{fromId ? 'Practice again' : 'New mock interview'}</h1>
       <p className="mb-6 text-slate-600">5 spoken questions tailored to your resume and this job. About 10 minutes.</p>
+      {loadingPrevious && <p className="mb-4 text-slate-500">Loading your earlier interview…</p>}
 
       <ErrorBanner message={error} />
       <InfoBanner message={busy ? status : null} />
 
       <form onSubmit={onSubmit} className="space-y-5 rounded-xl border border-slate-200 bg-white p-6">
+        {repeating && (
+          <fieldset className="rounded-lg bg-indigo-50 p-4">
+            <legend className="sr-only">Which questions</legend>
+            <label className="mb-2 flex items-start gap-2">
+              <input type="radio" name="mode" className="mt-1" checked={sameQuestions} onChange={() => setSameQuestions(true)} />
+              <span>
+                <span className="font-medium">Same 5 questions</span>
+                <span className="block text-sm text-slate-600">Answer them again and compare your scores.</span>
+              </span>
+            </label>
+            <label className="flex items-start gap-2">
+              <input type="radio" name="mode" className="mt-1" checked={!sameQuestions} onChange={() => setSameQuestions(false)} />
+              <span>
+                <span className="font-medium">New questions, same job</span>
+                <span className="block text-sm text-slate-600">Fresh questions from your resume and this posting.</span>
+              </span>
+            </label>
+          </fieldset>
+        )}
         <div>
           <label className="mb-1 block font-medium" htmlFor="resume">
             Resume (PDF, max 5 MB)
           </label>
+          {previousResume && !file && (
+            <p className="mb-2 text-sm text-slate-600">
+              Using <span className="font-medium">{previousResume.fileName ?? 'your earlier resume'}</span>. Choose a file only to replace it.
+            </p>
+          )}
           <input
             id="resume"
             type="file"
@@ -116,7 +170,7 @@ export default function NewInterview() {
         <Turnstile ref={turnstile} onToken={setToken} />
         <button
           type="submit"
-          disabled={busy}
+          disabled={busy || loadingPrevious}
           className="w-full rounded-lg bg-indigo-600 px-4 py-3 font-medium text-white hover:bg-indigo-700 disabled:opacity-60"
         >
           {busy ? 'Preparing your interview…' : 'Start interview'}

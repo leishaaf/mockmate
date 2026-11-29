@@ -60,6 +60,12 @@ export default function Results() {
           </div>
         </div>
         {data.summary && <p className="mt-4 leading-relaxed text-slate-700">{data.summary}</p>}
+        <Link
+          to={`/new?from=${data.id}`}
+          className="mt-4 inline-block rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+        >
+          Practice again
+        </Link>
         {usedFallback && (
           <p className="mt-3 text-sm text-amber-800">
             The AI question generator was unavailable, so this interview used our standard question bank.

@@ -145,16 +145,32 @@ export async function createInterview(caller: Caller, body: Record<string, unkno
   if (!owned) throw new HttpError(404, 'NOT_FOUND', 'Resume not found');
   const resume = await resumeText(resumeId);
 
-  // Resilience: if Gemini fails after retries, use the fallback question bank so the interview still works.
+  // "Practice again" with the same questions: copy the main questions (not follow-ups) of an earlier interview.
+  const repeatOf = body.repeatOf ? requireUuid(body.repeatOf, 'repeatOf') : null;
+
   let source: 'ai' | 'fallback' = 'ai';
   let questions: { category: Category; text: string }[];
-  try {
-    questions = await generateQuestions({ company, role, jobPosting, resume });
-  } catch (err) {
-    source = 'fallback';
-    metric('FallbackUsed', 1, 'Count', { Operation: 'generate_questions' });
-    log('error', 'question generation failed, using fallback bank', { error: String(err) });
-    questions = await fallbackQuestions();
+  if (repeatOf) {
+    const previous = await loadInterview(caller, repeatOf); // also checks the caller owns it
+    const rows = await query<{ category: Category; text: string; source: 'ai' | 'fallback' }>(
+      `SELECT category, text, source FROM questions
+       WHERE interview_id = :id AND NOT is_followup ORDER BY position`,
+      [p('id', previous.id, 'UUID')],
+    );
+    if (rows.length === 0) throw new HttpError(400, 'NOTHING_TO_REPEAT', 'That interview has no questions to repeat');
+    questions = rows.map(({ category, text }) => ({ category, text }));
+    source = rows[0].source;
+    metric('InterviewsRepeated', 1, 'Count');
+  } else {
+    // Resilience: if Gemini fails after retries, use the fallback question bank so the interview still works.
+    try {
+      questions = await generateQuestions({ company, role, jobPosting, resume });
+    } catch (err) {
+      source = 'fallback';
+      metric('FallbackUsed', 1, 'Count', { Operation: 'generate_questions' });
+      log('error', 'question generation failed, using fallback bank', { error: String(err) });
+      questions = await fallbackQuestions();
+    }
   }
 
   const interview = await one<{ id: string }>(
@@ -178,7 +194,7 @@ export async function createInterview(caller: Caller, body: Record<string, unkno
   ]);
 
   metric('InterviewsStarted', 1, 'Count');
-  log('info', 'interview created', { interviewId, source });
+  log('info', 'interview created', { interviewId, source, repeatOf });
   const first = await nextUnansweredQuestion(interviewId);
   return { interviewId, source, totalQuestions: questions.length, question: first ? toQuestion(first) : null };
 }
@@ -231,10 +247,16 @@ export async function getInterview(caller: Caller, id: string) {
     [p('id', interview.id, 'UUID')],
   );
   const current = await nextUnansweredQuestion(interview.id);
+  const resume = interview.resume_id
+    ? await one<{ file_name: string | null }>(`SELECT file_name FROM resumes WHERE id = :id`, [p('id', interview.resume_id, 'UUID')])
+    : undefined;
   return {
     id: interview.id,
     company: interview.company,
     role: interview.role,
+    jobPosting: interview.job_posting,
+    resumeId: resume ? interview.resume_id : null,
+    resumeFileName: resume?.file_name ?? null,
     status: interview.status,
     overallScore: num(interview.overall_score),
     summary: interview.summary,
