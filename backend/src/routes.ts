@@ -115,6 +115,32 @@ export async function saveResume(caller: Caller, body: Record<string, unknown>) 
   return { resumeId: row!.id, characters: text.length, preview: text.slice(0, 300) };
 }
 
+// ---------- GET /resumes ----------
+// The caller's saved resumes so a new interview can reuse one without uploading again.
+// The extracted text lives in Aurora, so a resume stays usable after its PDF expires from S3.
+// One row per file name (the most recent upload of it), newest first.
+
+export async function listResumes(caller: Caller) {
+  const rows = await query<{ id: string; file_name: string | null; created_at: string; chars: number | string }>(
+    `SELECT id, file_name, created_at, chars FROM (
+       SELECT DISTINCT ON (coalesce(file_name, id::text)) id, file_name, created_at, length(extracted_text) AS chars
+       FROM resumes
+       WHERE user_id = :userId AND extracted_text IS NOT NULL AND length(extracted_text) > 0
+       ORDER BY coalesce(file_name, id::text), created_at DESC
+     ) latest
+     ORDER BY created_at DESC LIMIT 10`,
+    [p('userId', caller.userId, 'UUID')],
+  );
+  return {
+    resumes: rows.map((r) => ({
+      id: r.id,
+      fileName: r.file_name,
+      createdAt: isoUtc(r.created_at),
+      characters: Number(r.chars),
+    })),
+  };
+}
+
 // ---------- POST /interviews ----------
 
 async function fallbackQuestions(): Promise<{ category: Category; text: string }[]> {

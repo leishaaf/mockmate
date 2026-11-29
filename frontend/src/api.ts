@@ -24,6 +24,13 @@ export interface Feedback {
   sampleAnswer: string;
 }
 
+export interface SavedResume {
+  id: string;
+  fileName: string | null;
+  createdAt: string | null;
+  characters: number;
+}
+
 export interface InterviewSummary {
   id: string;
   company: string;
@@ -97,6 +104,7 @@ export function useApi(onWaking?: () => void) {
       listInterviews: () => request<{ interviews: InterviewSummary[] }>(token, 'GET', '/interviews', undefined, onWaking),
       getInterview: (id: string) => request<InterviewDetail>(token, 'GET', `/interviews/${id}`, undefined, onWaking),
       deleteInterview: (id: string) => request<null>(token, 'DELETE', `/interviews/${id}`, undefined, onWaking),
+      listResumes: () => request<{ resumes: SavedResume[] }>(token, 'GET', '/resumes', undefined, onWaking),
       createUploadUrl: () =>
         request<{ uploadUrl: string; key: string }>(token, 'POST', '/resumes/upload-url', {}, onWaking),
       saveResume: (key: string, fileName: string) =>

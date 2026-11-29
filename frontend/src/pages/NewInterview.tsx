@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { uploadToS3, useApi } from '../api';
+import { uploadToS3, useApi, type SavedResume } from '../api';
 import { ErrorBanner, InfoBanner } from '../components/Layout';
 import { Turnstile, type TurnstileHandle } from '../components/Turnstile';
 
@@ -24,7 +24,6 @@ export default function NewInterview() {
   // "Practice again": /new?from=<interviewId> prefills the form from an earlier interview.
   const [params] = useSearchParams();
   const fromId = params.get('from');
-  const [previousResume, setPreviousResume] = useState<{ id: string; fileName: string | null } | null>(null);
   const [sameQuestions, setSameQuestions] = useState(true);
   const [loadingPrevious, setLoadingPrevious] = useState(Boolean(fromId));
 
@@ -36,7 +35,11 @@ export default function NewInterview() {
         setCompany(iv.company);
         setRole(iv.role);
         setJobPosting(iv.jobPosting);
-        if (iv.resumeId) setPreviousResume({ id: iv.resumeId, fileName: iv.resumeFileName });
+        if (iv.resumeId) {
+          const earlier: SavedResume = { id: iv.resumeId, fileName: iv.resumeFileName, createdAt: null, characters: 0 };
+          setSavedResumes((list) => (list.some((r) => r.id === earlier.id) ? list : [earlier, ...list]));
+          setChoice(earlier.id);
+        }
       })
       .catch(() => setError('Could not load your earlier interview. You can still fill in the form.'))
       .finally(() => {
@@ -46,10 +49,26 @@ export default function NewInterview() {
   }, [api, fromId]);
   const repeating = Boolean(fromId && !loadingPrevious);
 
+  // Saved resumes: pick one from before instead of uploading again. `choice` is a resume id or 'new'.
+  const [savedResumes, setSavedResumes] = useState<SavedResume[]>([]);
+  const [loadingResumes, setLoadingResumes] = useState(true);
+  const [choice, setChoice] = useState<string | null>(null);
+  useEffect(() => {
+    api
+      .listResumes()
+      .then(({ resumes }) =>
+        setSavedResumes((list) => [...list.filter((r) => !resumes.some((x) => x.id === r.id)), ...resumes]),
+      )
+      .catch(() => undefined) // not fatal: the user can still upload a file
+      .finally(() => setLoadingResumes(false));
+  }, [api]);
+  const selected = choice ?? savedResumes[0]?.id ?? 'new';
+  const reuseId = selected === 'new' ? null : selected;
+
   function validate(): string | null {
-    if (!file && !previousResume) return 'Upload your resume (PDF).';
-    if (file && file.type !== 'application/pdf') return 'Your resume must be a PDF.';
-    if (file && file.size > MAX_BYTES) return 'Your resume must be 5 MB or smaller.';
+    if (!reuseId && !file) return 'Upload your resume (PDF) or pick a saved one.';
+    if (!reuseId && file && file.type !== 'application/pdf') return 'Your resume must be a PDF.';
+    if (!reuseId && file && file.size > MAX_BYTES) return 'Your resume must be 5 MB or smaller.';
     if (!company.trim()) return 'Enter the company name.';
     if (!role.trim()) return 'Enter the role.';
     if (jobPosting.trim().length < 50) return 'Paste the full job posting (at least a few sentences).';
@@ -64,8 +83,8 @@ export default function NewInterview() {
     setError(null);
     setBusy(true);
     try {
-      let resumeId = previousResume?.id ?? '';
-      if (file) {
+      let resumeId = reuseId ?? '';
+      if (!reuseId && file) {
         setStatus('Uploading your resume securely…');
         const { uploadUrl, key } = await api.createUploadUrl();
         await uploadToS3(uploadUrl, file);
@@ -121,26 +140,57 @@ export default function NewInterview() {
             </label>
           </fieldset>
         )}
-        <div>
-          <label className="mb-1 block font-medium" htmlFor="resume">
-            Resume (PDF, max 5 MB)
-          </label>
-          {previousResume && !file && (
-            <p className="mb-2 text-sm text-slate-600">
-              Using <span className="font-medium">{previousResume.fileName ?? 'your earlier resume'}</span>. Choose a file only to replace it.
-            </p>
+        <fieldset>
+          <legend className="mb-1 block font-medium">Resume</legend>
+          {loadingResumes && savedResumes.length === 0 && <p className="text-sm text-slate-500">Checking for saved resumes…</p>}
+          {savedResumes.length > 0 && (
+            <div className="mb-2 space-y-2">
+              {savedResumes.map((r) => (
+                <label
+                  key={r.id}
+                  className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 ${
+                    selected === r.id ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200'
+                  }`}
+                >
+                  <input type="radio" name="resume" checked={selected === r.id} onChange={() => setChoice(r.id)} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-medium">{r.fileName ?? 'Saved resume'}</span>
+                    {r.createdAt && (
+                      <span className="block text-sm text-slate-500">
+                        Uploaded {new Date(r.createdAt).toLocaleDateString(undefined, { dateStyle: 'medium' })}
+                      </span>
+                    )}
+                  </span>
+                </label>
+              ))}
+              <label
+                className={`flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 ${
+                  selected === 'new' ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200'
+                }`}
+              >
+                <input type="radio" name="resume" checked={selected === 'new'} onChange={() => setChoice('new')} />
+                <span className="font-medium">Upload a new resume</span>
+              </label>
+            </div>
           )}
-          <input
-            id="resume"
-            type="file"
-            accept="application/pdf"
-            onChange={(e) => {
-              setFile(e.target.files?.[0] ?? null);
-              setError(null);
-            }}
-            className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-indigo-50 file:px-3 file:py-2 file:text-indigo-700"
-          />
-        </div>
+          {selected === 'new' && (
+            <div>
+              <label className="mb-1 block text-sm text-slate-600" htmlFor="resume">
+                PDF, max 5 MB
+              </label>
+              <input
+                id="resume"
+                type="file"
+                accept="application/pdf"
+                onChange={(e) => {
+                  setFile(e.target.files?.[0] ?? null);
+                  setError(null);
+                }}
+                className="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-indigo-50 file:px-3 file:py-2 file:text-indigo-700"
+              />
+            </div>
+          )}
+        </fieldset>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-1 block font-medium" htmlFor="company">

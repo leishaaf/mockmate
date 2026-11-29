@@ -8,6 +8,7 @@ import {
   createResumeUploadUrl,
   getInterview,
   listInterviews,
+  listResumes,
   saveResume,
   speech,
   submitAnswer,
@@ -37,6 +38,9 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
     switch (route) {
       case 'POST /resumes/upload-url':
         result = await createResumeUploadUrl(caller);
+        break;
+      case 'GET /resumes':
+        result = await listResumes(caller);
         break;
       case 'POST /resumes':
         result = await saveResume(caller, body);
