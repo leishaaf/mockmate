@@ -5,7 +5,7 @@ import { PollyClient, SynthesizeSpeechCommand, type Engine, type VoiceId } from 
 import { log, metric } from './util.js';
 
 const polly = new PollyClient({});
-const VOICE = (process.env.POLLY_VOICE || 'Joanna') as VoiceId;
+const VOICE = (process.env.POLLY_VOICE || 'Matthew') as VoiceId;
 const ENGINE = (process.env.POLLY_ENGINE || 'standard') as Engine;
 
 export async function synthesize(text: string): Promise<string> {
