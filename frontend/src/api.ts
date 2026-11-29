@@ -96,6 +96,7 @@ export function useApi(onWaking?: () => void) {
     () => ({
       listInterviews: () => request<{ interviews: InterviewSummary[] }>(token, 'GET', '/interviews', undefined, onWaking),
       getInterview: (id: string) => request<InterviewDetail>(token, 'GET', `/interviews/${id}`, undefined, onWaking),
+      deleteInterview: (id: string) => request<null>(token, 'DELETE', `/interviews/${id}`, undefined, onWaking),
       createUploadUrl: () =>
         request<{ uploadUrl: string; key: string }>(token, 'POST', '/resumes/upload-url', {}, onWaking),
       saveResume: (key: string, fileName: string) =>

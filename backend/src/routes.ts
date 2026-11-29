@@ -220,6 +220,19 @@ export async function listInterviews(caller: Caller) {
   };
 }
 
+// ---------- DELETE /interviews/{id} ----------
+
+export async function deleteInterview(caller: Caller, id: string) {
+  const interview = await loadInterview(caller, requireUuid(id, 'id')); // 404 unless the caller owns it
+  // Foreign keys cascade: questions, answers and feedback are removed with the interview.
+  await query(`DELETE FROM interviews WHERE id = :id AND user_id = :userId`, [
+    p('id', interview.id, 'UUID'),
+    p('userId', caller.userId, 'UUID'),
+  ]);
+  metric('InterviewsDeleted', 1, 'Count');
+  log('info', 'interview deleted', { interviewId: interview.id });
+}
+
 // ---------- GET /interviews/{id} ----------
 
 export async function getInterview(caller: Caller, id: string) {

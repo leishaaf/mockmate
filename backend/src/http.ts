@@ -20,7 +20,7 @@ export function corsHeaders(event: APIGatewayProxyEvent): Record<string, string>
   return {
     'Access-Control-Allow-Origin': origin && origins.includes(origin) ? origin : origins[0],
     'Access-Control-Allow-Headers': 'Authorization,Content-Type',
-    'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+    'Access-Control-Allow-Methods': 'GET,POST,DELETE,OPTIONS',
     Vary: 'Origin',
   };
 }

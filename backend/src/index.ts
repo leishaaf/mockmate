@@ -4,6 +4,7 @@ import { clientIp, json, parseBody } from './http.js';
 import {
   completeInterview,
   createInterview,
+  deleteInterview,
   createResumeUploadUrl,
   getInterview,
   listInterviews,
@@ -50,6 +51,10 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
         break;
       case 'GET /interviews/{id}':
         result = await getInterview(caller, id);
+        break;
+      case 'DELETE /interviews/{id}':
+        await deleteInterview(caller, id);
+        status = 204;
         break;
       case 'POST /interviews/{id}/answers':
         result = await submitAnswer(caller, id, body);

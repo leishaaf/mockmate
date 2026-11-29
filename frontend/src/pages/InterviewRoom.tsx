@@ -126,7 +126,7 @@ export default function InterviewRoom() {
         <Link to="/" className="text-indigo-700 hover:underline">
           ← Back to dashboard
         </Link>
-        <span className="text-slate-500">Answers are saved. Resume any time.</span>
+        <span className="text-slate-500">Answers are saved. Continue any time.</span>
       </div>
       <InfoBanner message={info} />
       <ErrorBanner message={error ?? speech.error} />

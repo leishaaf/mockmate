@@ -12,6 +12,21 @@ export default function Dashboard() {
   const api = useApi(onWaking);
   const [interviews, setInterviews] = useState<InterviewSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<string | null>(null);
+
+  async function remove(i: InterviewSummary) {
+    if (!window.confirm(`Delete "${i.role} · ${i.company}" and all its answers and feedback? This can't be undone.`)) return;
+    setDeleting(i.id);
+    setError(null);
+    try {
+      await api.deleteInterview(i.id);
+      setInterviews((list) => list?.filter((x) => x.id !== i.id) ?? null);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setDeleting(null);
+    }
+  }
 
   useEffect(() => {
     api
@@ -86,21 +101,33 @@ export default function Dashboard() {
             {i.status !== 'completed' && (
               <Link
                 to={`/interview/${i.id}`}
-                aria-label={`Resume: ${i.role} at ${i.company}`}
-                className="flex items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-amber-800 hover:border-amber-300 hover:bg-amber-50"
+                aria-label={`Continue interview: ${i.role} at ${i.company}`}
+                className="flex w-36 items-center justify-center rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-amber-800 hover:border-amber-300 hover:bg-amber-50"
               >
-                Resume
+                Continue
               </Link>
             )}
             {i.status === 'completed' && (
               <Link
                 to={`/new?from=${i.id}`}
                 aria-label={`Practice again: ${i.role} at ${i.company}`}
-                className="flex items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-indigo-700 hover:border-indigo-300 hover:bg-indigo-50"
+                className="flex w-36 items-center justify-center rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-indigo-700 hover:border-indigo-300 hover:bg-indigo-50"
               >
                 Practice again
               </Link>
             )}
+            <button
+              type="button"
+              onClick={() => remove(i)}
+              disabled={deleting === i.id}
+              aria-label={`Delete interview: ${i.role} at ${i.company}`}
+              title="Delete interview"
+              className="flex w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-400 hover:border-red-300 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+            >
+              <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" />
+              </svg>
+            </button>
           </li>
         ))}
       </ul>
