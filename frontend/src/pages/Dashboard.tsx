@@ -64,10 +64,10 @@ export default function Dashboard() {
 
       <ul className="space-y-3">
         {interviews?.map((i) => (
-          <li key={i.id}>
+          <li key={i.id} className="flex items-stretch gap-2">
             <Link
               to={i.status === 'completed' ? `/results/${i.id}` : `/interview/${i.id}`}
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300"
+              className="flex flex-1 items-center justify-between rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300"
             >
               <div>
                 <div className="font-medium">
@@ -83,6 +83,15 @@ export default function Dashboard() {
                 <span className="rounded-full bg-amber-50 px-3 py-1 text-sm text-amber-800">Resume</span>
               )}
             </Link>
+            {i.status === 'completed' && (
+              <Link
+                to={`/new?from=${i.id}`}
+                aria-label={`Practice again: ${i.role} at ${i.company}`}
+                className="flex items-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-indigo-700 hover:border-indigo-300 hover:bg-indigo-50"
+              >
+                Practice again
+              </Link>
+            )}
           </li>
         ))}
       </ul>
