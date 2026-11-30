@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"><defs><marker id="m1F9E89" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#1F9E89"/></marker><marker id="m3C4656" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#3C4656"/></marker></defs><rect width="1600" height="900" fill="#FFFFFF"/>
+<text x="48" y="46" font-size="30" fill="#1B2230" font-weight="700" text-anchor="start" dominant-baseline="central">Data flow: answering a question</text>
+<text x="48" y="80" font-size="17" fill="#5B6576" font-weight="400" text-anchor="start" dominant-baseline="central">The adaptive loop. Gemini can add one follow-up per question, and Polly speaks every question aloud.</text>
+<line x1="120.0" y1="160" x2="120.0" y2="841" stroke="#C3C8D1" stroke-width="1.4" stroke-dasharray="5 6"/>
+<rect x="25.0" y="104" width="190" height="56" rx="8" fill="#F2F3F5" stroke="#8A93A3" stroke-width="1.6"/>
+<text x="120.0" y="120.25" font-size="16" fill="#303846" font-weight="600" text-anchor="middle" dominant-baseline="central">Browser</text>
+<text x="120.0" y="140.5" font-size="12.5" fill="#5B6576" font-weight="400" text-anchor="middle" dominant-baseline="central">React SPA</text>
+<line x1="346.66666666666663" y1="160" x2="346.66666666666663" y2="841" stroke="#C3C8D1" stroke-width="1.4" stroke-dasharray="5 6"/>
+<rect x="251.66666666666663" y="104" width="190" height="56" rx="8" fill="#FFF4EA" stroke="#F38020" stroke-width="1.6"/>
+<text x="346.66666666666663" y="120.25" font-size="16" fill="#8A3E00" font-weight="600" text-anchor="middle" dominant-baseline="central">Cloudflare</text>
+<text x="346.66666666666663" y="140.5" font-size="12.5" fill="#9A5A2A" font-weight="400" text-anchor="middle" dominant-baseline="central">edge</text>
+<line x1="573.3333333333333" y1="160" x2="573.3333333333333" y2="841" stroke="#C3C8D1" stroke-width="1.4" stroke-dasharray="5 6"/>
+<rect x="478.33333333333326" y="104" width="190" height="56" rx="8" fill="#EEF0FF" stroke="#5562D6" stroke-width="1.6"/>
+<text x="573.3333333333333" y="120.25" font-size="16" fill="#252B7A" font-weight="600" text-anchor="middle" dominant-baseline="central">API Gateway</text>
+<text x="573.3333333333333" y="140.5" font-size="12.5" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">REST</text>
+<line x1="800.0" y1="160" x2="800.0" y2="841" stroke="#C3C8D1" stroke-width="1.4" stroke-dasharray="5 6"/>
+<rect x="705.0" y="104" width="190" height="56" rx="8" fill="#EEF0FF" stroke="#5562D6" stroke-width="1.6"/>
+<text x="800.0" y="120.25" font-size="16" fill="#252B7A" font-weight="600" text-anchor="middle" dominant-baseline="central">Lambda</text>
+<text x="800.0" y="140.5" font-size="12.5" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">backend</text>
+<line x1="1026.6666666666665" y1="160" x2="1026.6666666666665" y2="841" stroke="#C3C8D1" stroke-width="1.4" stroke-dasharray="5 6"/>
+<rect x="931.6666666666665" y="104" width="190" height="56" rx="8" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="1026.6666666666665" y="120.25" font-size="16" fill="#0B5246" font-weight="600" text-anchor="middle" dominant-baseline="central">Aurora</text>
+<text x="1026.6666666666665" y="140.5" font-size="12.5" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">PostgreSQL</text>
+<line x1="1253.3333333333333" y1="160" x2="1253.3333333333333" y2="841" stroke="#C3C8D1" stroke-width="1.4" stroke-dasharray="5 6"/>
+<rect x="1158.3333333333333" y="104" width="190" height="56" rx="8" fill="#F2F3F5" stroke="#8A93A3" stroke-width="1.6"/>
+<text x="1253.3333333333333" y="120.25" font-size="16" fill="#303846" font-weight="600" text-anchor="middle" dominant-baseline="central">Gemini</text>
+<text x="1253.3333333333333" y="140.5" font-size="12.5" fill="#5B6576" font-weight="400" text-anchor="middle" dominant-baseline="central">LLM API</text>
+<line x1="1480.0" y1="160" x2="1480.0" y2="841" stroke="#C3C8D1" stroke-width="1.4" stroke-dasharray="5 6"/>
+<rect x="1385.0" y="104" width="190" height="56" rx="8" fill="#EEF0FF" stroke="#5562D6" stroke-width="1.6"/>
+<text x="1480.0" y="120.25" font-size="16" fill="#252B7A" font-weight="600" text-anchor="middle" dominant-baseline="central">Polly</text>
+<text x="1480.0" y="140.5" font-size="12.5" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">text to speech</text>
+<path d="M120.0 184 L166.0 184 L166.0 208 L128.0 208" fill="none" stroke="#3C4656" stroke-width="2" marker-end="url(#m3C4656)"/>
+<text x="178.0" y="196" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">you speak → live transcript (Web Speech API)</text>
+<circle cx="58" cy="196" r="13" fill="#1B2230"/>
+<text x="58" y="197" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" dominant-baseline="central">1</text>
+<path d="M126.0 251 L792.0 251" fill="none" stroke="#3C4656" stroke-width="2" stroke-linejoin="round" marker-end="url(#m3C4656)"/>
+<text x="460.0" y="236" font-size="15" fill="#1B2230" font-weight="500" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">POST /interviews/{id}/answers { transcript }</text>
+<circle cx="346.66666666666663" cy="251" r="6" fill="#FFFFFF" stroke="#3C4656" stroke-width="2"/>
+<circle cx="573.3333333333333" cy="251" r="6" fill="#FFFFFF" stroke="#3C4656" stroke-width="2"/>
+<text x="346.66666666666663" y="268" font-size="12.5" fill="#8A3E00" font-weight="500" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">rate limit · DDoS</text>
+<text x="573.3333333333333" y="268" font-size="12.5" fill="#252B7A" font-weight="500" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">JWT verified</text>
+<circle cx="58" cy="251" r="13" fill="#1B2230"/>
+<text x="58" y="252" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" dominant-baseline="central">2</text>
+<path d="M806.0 306 L1018.6666666666665 306" fill="none" stroke="#1F9E89" stroke-width="2" stroke-linejoin="round" marker-end="url(#m1F9E89)"/>
+<text x="913.3333333333333" y="291" font-size="15" fill="#1B2230" font-weight="500" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">save answer</text>
+<circle cx="58" cy="306" r="13" fill="#1B2230"/>
+<text x="58" y="307" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" dominant-baseline="central">3</text>
+<path d="M806.0 361 L1245.3333333333333 361" fill="none" stroke="#3C4656" stroke-width="2" stroke-linejoin="round" marker-end="url(#m3C4656)"/>
+<text x="1026.6666666666665" y="346" font-size="15" fill="#1B2230" font-weight="500" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">grade answer, decide follow-up</text>
+<circle cx="58" cy="361" r="13" fill="#1B2230"/>
+<text x="58" y="362" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" dominant-baseline="central">4</text>
+<path d="M1247.3333333333333 416 L808.0 416" fill="none" stroke="#3C4656" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#m3C4656)"/>
+<text x="1026.6666666666665" y="401" font-size="15" fill="#1B2230" font-weight="500" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">scores 1–10 + tips (JSON, clamped)</text>
+<circle cx="58" cy="416" r="13" fill="#1B2230"/>
+<text x="58" y="417" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" dominant-baseline="central">5</text>
+<path d="M806.0 471 L1018.6666666666665 471" fill="none" stroke="#1F9E89" stroke-width="2" stroke-linejoin="round" marker-end="url(#m1F9E89)"/>
+<text x="913.3333333333333" y="456" font-size="15" fill="#1B2230" font-weight="500" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">save feedback (+ follow-up question)</text>
+<circle cx="58" cy="471" r="13" fill="#1B2230"/>
+<text x="58" y="472" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" dominant-baseline="central">6</text>
+<path d="M794.0 526 L128.0 526" fill="none" stroke="#3C4656" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#m3C4656)"/>
+<text x="460.0" y="511" font-size="15" fill="#1B2230" font-weight="500" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">201 · feedback + next question</text>
+<circle cx="58" cy="526" r="13" fill="#1B2230"/>
+<text x="58" y="527" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" dominant-baseline="central">7</text>
+<path d="M126.0 581 L792.0 581" fill="none" stroke="#3C4656" stroke-width="2" stroke-linejoin="round" marker-end="url(#m3C4656)"/>
+<text x="460.0" y="566" font-size="15" fill="#1B2230" font-weight="500" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">POST /speech { question text }</text>
+<circle cx="346.66666666666663" cy="581" r="6" fill="#FFFFFF" stroke="#3C4656" stroke-width="2"/>
+<circle cx="573.3333333333333" cy="581" r="6" fill="#FFFFFF" stroke="#3C4656" stroke-width="2"/>
+<circle cx="58" cy="581" r="13" fill="#1B2230"/>
+<text x="58" y="582" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" dominant-baseline="central">8</text>
+<path d="M806.0 636 L1472.0 636" fill="none" stroke="#3C4656" stroke-width="2" stroke-linejoin="round" marker-end="url(#m3C4656)"/>
+<text x="1140.0" y="621" font-size="15" fill="#1B2230" font-weight="500" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">synthesize speech (voice: Matthew)</text>
+<circle cx="58" cy="636" r="13" fill="#1B2230"/>
+<text x="58" y="637" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" dominant-baseline="central">9</text>
+<path d="M1474.0 691 L808.0 691" fill="none" stroke="#3C4656" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#m3C4656)"/>
+<text x="1140.0" y="676" font-size="15" fill="#1B2230" font-weight="500" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">MP3 audio</text>
+<circle cx="58" cy="691" r="13" fill="#1B2230"/>
+<text x="58" y="692" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" dominant-baseline="central">10</text>
+<path d="M794.0 746 L128.0 746" fill="none" stroke="#3C4656" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#m3C4656)"/>
+<text x="460.0" y="731" font-size="15" fill="#1B2230" font-weight="500" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">base64 MP3</text>
+<circle cx="58" cy="746" r="13" fill="#1B2230"/>
+<text x="58" y="747" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" dominant-baseline="central">11</text>
+<path d="M120.0 789 L166.0 789 L166.0 813 L128.0 813" fill="none" stroke="#3C4656" stroke-width="2" marker-end="url(#m3C4656)"/>
+<text x="178.0" y="801" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">play the question at your chosen speed</text>
+<circle cx="58" cy="801" r="13" fill="#1B2230"/>
+<text x="58" y="802" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" dominant-baseline="central">12</text>
+<text x="1560" y="878" font-size="13" fill="#9AA1AD" text-anchor="end">MockMate · leishaaf.live</text></svg>

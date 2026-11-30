@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"><defs><marker id="m3C4656" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#3C4656"/></marker></defs><rect width="1600" height="900" fill="#FFFFFF"/>
+<text x="48" y="46" font-size="30" fill="#1B2230" font-weight="700" text-anchor="start" dominant-baseline="central">Data model (Aurora PostgreSQL)</text>
+<text x="48" y="80" font-size="17" fill="#5B6576" font-weight="400" text-anchor="start" dominant-baseline="central">7 tables. Deleting a user or interview cascades to its questions, answers and feedback.</text>
+<rect x="50" y="110" width="400" height="195" rx="10" fill="#FFFFFF" stroke="#1F9E89" stroke-width="1.6"/>
+<path d="M50 152 L50 120 Q50 110 60 110 L440 110 Q450 110 450 120 L450 152 Z" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="66" y="131.0" font-size="18" fill="#0B5246" font-weight="700" text-anchor="start" dominant-baseline="central">users</text>
+<rect x="62" y="160.5" width="30" height="20" rx="5" fill="#B7791F" opacity="0.14"/>
+<text x="69" y="170.5" font-size="12" fill="#B7791F" font-weight="700" text-anchor="start" dominant-baseline="central">PK</text>
+<text x="142" y="170.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">id</text>
+<text x="434" y="170.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">uuid</text>
+<rect x="51" y="185.0" width="398" height="29" fill="#F7F8FA"/>
+<rect x="62" y="189.5" width="30" height="20" rx="5" fill="#7C3AED" opacity="0.14"/>
+<text x="69" y="199.5" font-size="12" fill="#7C3AED" font-weight="700" text-anchor="start" dominant-baseline="central">UQ</text>
+<text x="142" y="199.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">cognito_sub</text>
+<text x="434" y="199.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text · unique</text>
+<text x="142" y="228.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">email</text>
+<text x="434" y="228.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text</text>
+<rect x="51" y="243.0" width="398" height="29" fill="#F7F8FA"/>
+<text x="142" y="257.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">name</text>
+<text x="434" y="257.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text</text>
+<text x="142" y="286.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">created_at</text>
+<text x="434" y="286.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">timestamptz</text>
+<rect x="50" y="380" width="400" height="224" rx="10" fill="#FFFFFF" stroke="#1F9E89" stroke-width="1.6"/>
+<path d="M50 422 L50 390 Q50 380 60 380 L440 380 Q450 380 450 390 L450 422 Z" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="66" y="401.0" font-size="18" fill="#0B5246" font-weight="700" text-anchor="start" dominant-baseline="central">resumes</text>
+<rect x="62" y="430.5" width="30" height="20" rx="5" fill="#B7791F" opacity="0.14"/>
+<text x="69" y="440.5" font-size="12" fill="#B7791F" font-weight="700" text-anchor="start" dominant-baseline="central">PK</text>
+<text x="142" y="440.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">id</text>
+<text x="434" y="440.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">uuid</text>
+<rect x="51" y="455.0" width="398" height="29" fill="#F7F8FA"/>
+<rect x="62" y="459.5" width="30" height="20" rx="5" fill="#2563EB" opacity="0.14"/>
+<text x="69" y="469.5" font-size="12" fill="#2563EB" font-weight="700" text-anchor="start" dominant-baseline="central">FK</text>
+<text x="142" y="469.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">user_id</text>
+<text x="434" y="469.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">→ users</text>
+<text x="142" y="498.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">s3_key</text>
+<text x="434" y="498.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text</text>
+<rect x="51" y="513.0" width="398" height="29" fill="#F7F8FA"/>
+<text x="142" y="527.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">file_name</text>
+<text x="434" y="527.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text</text>
+<text x="142" y="556.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">extracted_text</text>
+<text x="434" y="556.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text</text>
+<rect x="51" y="571.0" width="398" height="29" fill="#F7F8FA"/>
+<text x="142" y="585.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">created_at</text>
+<text x="434" y="585.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">timestamptz</text>
+<rect x="50" y="690" width="400" height="137" rx="10" fill="#FFFFFF" stroke="#8A93A3" stroke-width="1.6"/>
+<path d="M50 732 L50 700 Q50 690 60 690 L440 690 Q450 690 450 700 L450 732 Z" fill="#F2F3F5" stroke="#8A93A3" stroke-width="1.6"/>
+<text x="66" y="711.0" font-size="18" fill="#303846" font-weight="700" text-anchor="start" dominant-baseline="central">fallback_questions</text>
+<text x="436" y="711.0" font-size="13" fill="#5B6576" font-weight="500" text-anchor="end" dominant-baseline="central">backup bank</text>
+<rect x="62" y="740.5" width="30" height="20" rx="5" fill="#B7791F" opacity="0.14"/>
+<text x="69" y="750.5" font-size="12" fill="#B7791F" font-weight="700" text-anchor="start" dominant-baseline="central">PK</text>
+<text x="142" y="750.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">id</text>
+<text x="434" y="750.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">serial</text>
+<rect x="51" y="765.0" width="398" height="29" fill="#F7F8FA"/>
+<text x="142" y="779.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">category</text>
+<text x="434" y="779.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text</text>
+<text x="142" y="808.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">text</text>
+<text x="434" y="808.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text</text>
+<rect x="600" y="110" width="400" height="311" rx="10" fill="#FFFFFF" stroke="#1F9E89" stroke-width="1.6"/>
+<path d="M600 152 L600 120 Q600 110 610 110 L990 110 Q1000 110 1000 120 L1000 152 Z" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="616" y="131.0" font-size="18" fill="#0B5246" font-weight="700" text-anchor="start" dominant-baseline="central">interviews</text>
+<rect x="612" y="160.5" width="30" height="20" rx="5" fill="#B7791F" opacity="0.14"/>
+<text x="619" y="170.5" font-size="12" fill="#B7791F" font-weight="700" text-anchor="start" dominant-baseline="central">PK</text>
+<text x="692" y="170.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">id</text>
+<text x="984" y="170.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">uuid</text>
+<rect x="601" y="185.0" width="398" height="29" fill="#F7F8FA"/>
+<rect x="612" y="189.5" width="30" height="20" rx="5" fill="#2563EB" opacity="0.14"/>
+<text x="619" y="199.5" font-size="12" fill="#2563EB" font-weight="700" text-anchor="start" dominant-baseline="central">FK</text>
+<text x="692" y="199.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">user_id</text>
+<text x="984" y="199.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">→ users</text>
+<rect x="612" y="218.5" width="30" height="20" rx="5" fill="#2563EB" opacity="0.14"/>
+<text x="619" y="228.5" font-size="12" fill="#2563EB" font-weight="700" text-anchor="start" dominant-baseline="central">FK</text>
+<text x="692" y="228.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">resume_id</text>
+<text x="984" y="228.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">→ resumes</text>
+<rect x="601" y="243.0" width="398" height="29" fill="#F7F8FA"/>
+<text x="692" y="257.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">company, role</text>
+<text x="984" y="257.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text</text>
+<text x="692" y="286.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">job_posting</text>
+<text x="984" y="286.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text</text>
+<rect x="601" y="301.0" width="398" height="29" fill="#F7F8FA"/>
+<text x="692" y="315.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">status</text>
+<text x="984" y="315.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">in_progress | completed</text>
+<text x="692" y="344.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">overall_score</text>
+<text x="984" y="344.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">numeric(3,1)</text>
+<rect x="601" y="359.0" width="398" height="29" fill="#F7F8FA"/>
+<text x="692" y="373.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">summary</text>
+<text x="984" y="373.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text</text>
+<text x="692" y="402.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">created_at, completed_at</text>
+<text x="984" y="402.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">timestamptz</text>
+<rect x="600" y="520" width="400" height="253" rx="10" fill="#FFFFFF" stroke="#1F9E89" stroke-width="1.6"/>
+<path d="M600 562 L600 530 Q600 520 610 520 L990 520 Q1000 520 1000 530 L1000 562 Z" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="616" y="541.0" font-size="18" fill="#0B5246" font-weight="700" text-anchor="start" dominant-baseline="central">feedback</text>
+<rect x="612" y="570.5" width="30" height="20" rx="5" fill="#B7791F" opacity="0.14"/>
+<text x="619" y="580.5" font-size="12" fill="#B7791F" font-weight="700" text-anchor="start" dominant-baseline="central">PK</text>
+<text x="692" y="580.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">id</text>
+<text x="984" y="580.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">uuid</text>
+<rect x="601" y="595.0" width="398" height="29" fill="#F7F8FA"/>
+<rect x="612" y="599.5" width="30" height="20" rx="5" fill="#2563EB" opacity="0.14"/>
+<text x="619" y="609.5" font-size="12" fill="#2563EB" font-weight="700" text-anchor="start" dominant-baseline="central">FK</text>
+<text x="692" y="609.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">answer_id</text>
+<text x="984" y="609.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">→ answers · unique</text>
+<text x="692" y="638.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">score</text>
+<text x="984" y="638.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">int 1–10</text>
+<rect x="601" y="653.0" width="398" height="29" fill="#F7F8FA"/>
+<text x="692" y="667.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">structure, relevance</text>
+<text x="984" y="667.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">int 1–10</text>
+<text x="692" y="696.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">specificity</text>
+<text x="984" y="696.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">int 1–10</text>
+<rect x="601" y="711.0" width="398" height="29" fill="#F7F8FA"/>
+<text x="692" y="725.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">strengths, improvements</text>
+<text x="984" y="725.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text</text>
+<text x="692" y="754.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">sample_answer</text>
+<text x="984" y="754.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text</text>
+<rect x="1150" y="110" width="400" height="282" rx="10" fill="#FFFFFF" stroke="#1F9E89" stroke-width="1.6"/>
+<path d="M1150 152 L1150 120 Q1150 110 1160 110 L1540 110 Q1550 110 1550 120 L1550 152 Z" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="1166" y="131.0" font-size="18" fill="#0B5246" font-weight="700" text-anchor="start" dominant-baseline="central">questions</text>
+<text x="1536" y="131.0" font-size="13" fill="#2E6F64" font-weight="500" text-anchor="end" dominant-baseline="central">↻ follow-ups point to parent</text>
+<rect x="1162" y="160.5" width="30" height="20" rx="5" fill="#B7791F" opacity="0.14"/>
+<text x="1169" y="170.5" font-size="12" fill="#B7791F" font-weight="700" text-anchor="start" dominant-baseline="central">PK</text>
+<text x="1242" y="170.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">id</text>
+<text x="1534" y="170.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">uuid</text>
+<rect x="1151" y="185.0" width="398" height="29" fill="#F7F8FA"/>
+<rect x="1162" y="189.5" width="30" height="20" rx="5" fill="#2563EB" opacity="0.14"/>
+<text x="1169" y="199.5" font-size="12" fill="#2563EB" font-weight="700" text-anchor="start" dominant-baseline="central">FK</text>
+<text x="1242" y="199.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">interview_id</text>
+<text x="1534" y="199.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">→ interviews</text>
+<rect x="1162" y="218.5" width="30" height="20" rx="5" fill="#2563EB" opacity="0.14"/>
+<text x="1169" y="228.5" font-size="12" fill="#2563EB" font-weight="700" text-anchor="start" dominant-baseline="central">FK</text>
+<text x="1242" y="228.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">parent_question_id</text>
+<text x="1534" y="228.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">→ questions</text>
+<rect x="1151" y="243.0" width="398" height="29" fill="#F7F8FA"/>
+<text x="1242" y="257.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">position</text>
+<text x="1534" y="257.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">int</text>
+<text x="1242" y="286.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">category</text>
+<text x="1534" y="286.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">intro | behavioral | …</text>
+<rect x="1151" y="301.0" width="398" height="29" fill="#F7F8FA"/>
+<text x="1242" y="315.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">text</text>
+<text x="1534" y="315.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text</text>
+<text x="1242" y="344.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">is_followup</text>
+<text x="1534" y="344.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">boolean</text>
+<rect x="1151" y="359.0" width="398" height="29" fill="#F7F8FA"/>
+<text x="1242" y="373.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">source</text>
+<text x="1534" y="373.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">ai | fallback</text>
+<rect x="1150" y="520" width="400" height="195" rx="10" fill="#FFFFFF" stroke="#1F9E89" stroke-width="1.6"/>
+<path d="M1150 562 L1150 530 Q1150 520 1160 520 L1540 520 Q1550 520 1550 530 L1550 562 Z" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="1166" y="541.0" font-size="18" fill="#0B5246" font-weight="700" text-anchor="start" dominant-baseline="central">answers</text>
+<rect x="1162" y="570.5" width="30" height="20" rx="5" fill="#B7791F" opacity="0.14"/>
+<text x="1169" y="580.5" font-size="12" fill="#B7791F" font-weight="700" text-anchor="start" dominant-baseline="central">PK</text>
+<text x="1242" y="580.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">id</text>
+<text x="1534" y="580.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">uuid</text>
+<rect x="1151" y="595.0" width="398" height="29" fill="#F7F8FA"/>
+<rect x="1162" y="599.5" width="30" height="20" rx="5" fill="#2563EB" opacity="0.14"/>
+<text x="1169" y="609.5" font-size="12" fill="#2563EB" font-weight="700" text-anchor="start" dominant-baseline="central">FK</text>
+<text x="1242" y="609.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">question_id</text>
+<text x="1534" y="609.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">→ questions · unique</text>
+<text x="1242" y="638.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">transcript</text>
+<text x="1534" y="638.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">text</text>
+<rect x="1151" y="653.0" width="398" height="29" fill="#F7F8FA"/>
+<text x="1242" y="667.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">duration_seconds</text>
+<text x="1534" y="667.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">int</text>
+<text x="1242" y="696.5" font-size="15" fill="#1B2230" font-weight="500" text-anchor="start" dominant-baseline="central">created_at</text>
+<text x="1534" y="696.5" font-size="13.5" fill="#5B6576" font-weight="400" text-anchor="end" dominant-baseline="central">timestamptz</text>
+<path d="M250 300 L250 376" fill="none" stroke="#3C4656" stroke-width="2" stroke-linejoin="round" marker-end="url(#m3C4656)"/>
+<text x="268" y="338" font-size="14" fill="#1B2230" font-weight="700" text-anchor="start" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1 : N</text>
+<path d="M450 170 L596 170" fill="none" stroke="#3C4656" stroke-width="2" stroke-linejoin="round" marker-end="url(#m3C4656)"/>
+<text x="523" y="152" font-size="14" fill="#1B2230" font-weight="700" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1 : N</text>
+<path d="M450 430 L525 430 L525 300 L596 300" fill="none" stroke="#3C4656" stroke-width="2" stroke-linejoin="round" marker-end="url(#m3C4656)"/>
+<text x="540" y="365" font-size="14" fill="#1B2230" font-weight="700" text-anchor="start" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1 : N</text>
+<path d="M1000 170 L1146 170" fill="none" stroke="#3C4656" stroke-width="2" stroke-linejoin="round" marker-end="url(#m3C4656)"/>
+<text x="1073" y="152" font-size="14" fill="#1B2230" font-weight="700" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1 : N</text>
+<path d="M1350 394 L1350 516" fill="none" stroke="#3C4656" stroke-width="2" stroke-linejoin="round" marker-end="url(#m3C4656)"/>
+<text x="1368" y="455" font-size="14" fill="#1B2230" font-weight="700" text-anchor="start" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1 : 1</text>
+<path d="M1150 640 L1004 640" fill="none" stroke="#3C4656" stroke-width="2" stroke-linejoin="round" marker-end="url(#m3C4656)"/>
+<text x="1077" y="622" font-size="14" fill="#1B2230" font-weight="700" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">1 : 1</text>
+<path d="M1550 205 L1578 205 L1578 263 L1556 263" fill="none" stroke="#3C4656" stroke-width="2" marker-end="url(#m3C4656)"/>
+<text x="1560" y="878" font-size="13" fill="#9AA1AD" text-anchor="end">MockMate · leishaaf.live</text></svg>

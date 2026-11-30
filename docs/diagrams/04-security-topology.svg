@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"><defs><marker id="m2E9B4F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#2E9B4F"/></marker><marker id="mD64545" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#D64545"/></marker></defs><rect width="1600" height="900" fill="#FFFFFF"/>
+<text x="48" y="46" font-size="30" fill="#1B2230" font-weight="700" text-anchor="start" dominant-baseline="central">Network and security topology</text>
+<text x="48" y="80" font-size="17" fill="#5B6576" font-weight="400" text-anchor="start" dominant-baseline="central">Four trust zones. Real traffic (green) must pass the edge. Every way around it is closed (red).</text>
+<rect x="40" y="118" width="300" height="590" rx="14" fill="#FAFAFB" stroke="#C9CED8" stroke-width="1.4"/>
+<text x="58" y="140" font-size="13" fill="#6B7280" font-weight="700" text-anchor="start" dominant-baseline="central">INTERNET</text>
+<rect x="340" y="118" width="380" height="590" rx="14" fill="#FFF9F3" stroke="#C9CED8" stroke-width="1.4"/>
+<text x="358" y="140" font-size="13" fill="#6B7280" font-weight="700" text-anchor="start" dominant-baseline="central">CLOUDFLARE EDGE</text>
+<rect x="744" y="118" width="380" height="590" rx="14" fill="#F6F7FF" stroke="#C9CED8" stroke-width="1.4"/>
+<text x="762" y="140" font-size="13" fill="#6B7280" font-weight="700" text-anchor="start" dominant-baseline="central">AWS · PUBLIC ENDPOINTS</text>
+<rect x="1148" y="118" width="412" height="590" rx="14" fill="#F1FAF7" stroke="#C9CED8" stroke-width="1.4"/>
+<text x="1166" y="140" font-size="13" fill="#6B7280" font-weight="700" text-anchor="start" dominant-baseline="central">AWS · PRIVATE RESOURCES</text>
+<rect x="60" y="170" width="260" height="130" rx="10" fill="#E9F6EC" stroke="#2E9B4F" stroke-width="1.6"/>
+<text x="190.0" y="211.0" font-size="19" fill="#145A2A" font-weight="600" text-anchor="middle" dominant-baseline="central">Real user</text>
+<text x="190.0" y="234.0" font-size="15" fill="#2F6B40" font-weight="400" text-anchor="middle" dominant-baseline="central">Signed in with Cognito</text>
+<text x="190.0" y="256.0" font-size="15" fill="#2F6B40" font-weight="400" text-anchor="middle" dominant-baseline="central">Normal request rate</text>
+<rect x="60" y="500" width="260" height="130" rx="10" fill="#FDECEC" stroke="#D64545" stroke-width="1.6"/>
+<text x="190.0" y="541.0" font-size="19" fill="#8E1F1F" font-weight="600" text-anchor="middle" dominant-baseline="central">Bot or attacker</text>
+<text x="190.0" y="564.0" font-size="15" fill="#A03A3A" font-weight="400" text-anchor="middle" dominant-baseline="central">Floods, scraping,</text>
+<text x="190.0" y="586.0" font-size="15" fill="#A03A3A" font-weight="400" text-anchor="middle" dominant-baseline="central">trying to skip the edge</text>
+<rect x="360" y="222" width="340" height="78" rx="8" fill="#FFF4EA" stroke="#F38020" stroke-width="1.6"/>
+<text x="530.0" y="248.5" font-size="17" fill="#8A3E00" font-weight="600" text-anchor="middle" dominant-baseline="central">TLS 1.2+ · HTTPS only</text>
+<text x="530.0" y="270.0" font-size="14" fill="#9A5A2A" font-weight="400" text-anchor="middle" dominant-baseline="central">http:// gets a 301 to https://</text>
+<rect x="360" y="316" width="340" height="78" rx="8" fill="#FFF4EA" stroke="#F38020" stroke-width="1.6"/>
+<text x="530.0" y="342.5" font-size="17" fill="#8A3E00" font-weight="600" text-anchor="middle" dominant-baseline="central">DDoS mitigation</text>
+<text x="530.0" y="364.0" font-size="14" fill="#9A5A2A" font-weight="400" text-anchor="middle" dominant-baseline="central">Layer 3/4 floods absorbed</text>
+<rect x="360" y="410" width="340" height="78" rx="8" fill="#FFF4EA" stroke="#F38020" stroke-width="1.6"/>
+<text x="530.0" y="436.5" font-size="17" fill="#8A3E00" font-weight="600" text-anchor="middle" dominant-baseline="central">HTTP DDoS rules</text>
+<text x="530.0" y="458.0" font-size="14" fill="#9A5A2A" font-weight="400" text-anchor="middle" dominant-baseline="central">Layer 7 floods filtered</text>
+<rect x="360" y="504" width="340" height="78" rx="8" fill="#FFF4EA" stroke="#F38020" stroke-width="1.6"/>
+<text x="530.0" y="530.5" font-size="17" fill="#8A3E00" font-weight="600" text-anchor="middle" dominant-baseline="central">WAF rate limit</text>
+<text x="530.0" y="552.0" font-size="14" fill="#9A5A2A" font-weight="400" text-anchor="middle" dominant-baseline="central">&gt; 20 req / 10 s per IP → 429</text>
+<rect x="360" y="598" width="340" height="78" rx="8" fill="#FFF4EA" stroke="#F38020" stroke-width="1.6"/>
+<text x="530.0" y="624.5" font-size="17" fill="#8A3E00" font-weight="600" text-anchor="middle" dominant-baseline="central">Turnstile</text>
+<text x="530.0" y="646.0" font-size="14" fill="#9A5A2A" font-weight="400" text-anchor="middle" dominant-baseline="central">proves a human before AI work</text>
+<rect x="764" y="166" width="340" height="84" rx="10" fill="#EEF0FF" stroke="#5562D6" stroke-width="1.6"/>
+<text x="934.0" y="195.5" font-size="17" fill="#252B7A" font-weight="600" text-anchor="middle" dominant-baseline="central">Cognito hosted login</text>
+<text x="934.0" y="217.0" font-size="14" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">HTTPS · OAuth code flow + PKCE</text>
+<rect x="764" y="300" width="340" height="150" rx="10" fill="#EEF0FF" stroke="#5562D6" stroke-width="1.6"/>
+<text x="934.0" y="331.0" font-size="17" fill="#252B7A" font-weight="600" text-anchor="middle" dominant-baseline="central">API Gateway custom domain</text>
+<text x="934.0" y="352.5" font-size="14" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">api.leishaaf.live · TLS 1.2 policy</text>
+<text x="934.0" y="373.5" font-size="14" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">No valid JWT → 401</text>
+<text x="934.0" y="394.5" font-size="14" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">Throttle 10 rps, burst 20</text>
+<text x="934.0" y="415.5" font-size="14" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">Default execute-api URL disabled</text>
+<rect x="764" y="500" width="340" height="110" rx="10" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="934.0" y="532.0" font-size="17" fill="#0B5246" font-weight="600" text-anchor="middle" dominant-baseline="central">S3 static website</text>
+<text x="934.0" y="553.5" font-size="14" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">Bucket policy: Cloudflare IPs only</text>
+<text x="934.0" y="574.5" font-size="14" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">Public ACLs blocked</text>
+<rect x="1168" y="166" width="372" height="100" rx="10" fill="#EEF0FF" stroke="#5562D6" stroke-width="1.6"/>
+<text x="1354.0" y="193.0" font-size="17" fill="#252B7A" font-weight="600" text-anchor="middle" dominant-baseline="central">Lambda execution role</text>
+<text x="1354.0" y="214.5" font-size="14" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">Least privilege: 1 cluster, 2 secrets,</text>
+<text x="1354.0" y="235.5" font-size="14" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">resumes/* objects, Polly</text>
+<rect x="1210" y="316" width="330" height="96" rx="10" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="1375.0" y="341.0" font-size="17" fill="#0B5246" font-weight="600" text-anchor="middle" dominant-baseline="central">Aurora PostgreSQL</text>
+<text x="1375.0" y="362.5" font-size="14" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">Not publicly accessible · encrypted</text>
+<text x="1375.0" y="383.5" font-size="14" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">7-day backups · deletion protection</text>
+<rect x="1210" y="440" width="330" height="96" rx="10" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="1375.0" y="465.0" font-size="17" fill="#0B5246" font-weight="600" text-anchor="middle" dominant-baseline="central">S3 resumes bucket</text>
+<text x="1375.0" y="486.5" font-size="14" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">All public access blocked</text>
+<text x="1375.0" y="507.5" font-size="14" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">Encrypted · own folder per user</text>
+<rect x="1210" y="564" width="330" height="96" rx="10" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="1375.0" y="589.0" font-size="17" fill="#0B5246" font-weight="600" text-anchor="middle" dominant-baseline="central">Secrets Manager</text>
+<text x="1375.0" y="610.5" font-size="14" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">No secrets in code or frontend</text>
+<text x="1375.0" y="631.5" font-size="14" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">DB password auto-rotated</text>
+<path d="M1188 266 L1188 612" fill="none" stroke="#2E9B4F" stroke-width="2.4"/>
+<path d="M1188 364 L1206 364" fill="none" stroke="#2E9B4F" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m2E9B4F)"/>
+<path d="M1188 488 L1206 488" fill="none" stroke="#2E9B4F" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m2E9B4F)"/>
+<path d="M1188 612 L1206 612" fill="none" stroke="#2E9B4F" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m2E9B4F)"/>
+<path d="M320 206 L760 206" fill="none" stroke="#2E9B4F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#m2E9B4F)"/>
+<text x="540" y="190" font-size="13.5" fill="#145A2A" font-weight="600" text-anchor="middle" dominant-baseline="central" stroke="#FFFFFF" stroke-width="5" paint-order="stroke" stroke-linejoin="round">sign in</text>
+<path d="M320 262 L356 262" fill="none" stroke="#2E9B4F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#m2E9B4F)"/>
+<path d="M700 375 L760 375" fill="none" stroke="#2E9B4F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#m2E9B4F)"/>
+<path d="M700 555 L760 555" fill="none" stroke="#2E9B4F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#m2E9B4F)"/>
+<path d="M1104 375 L1134 375 L1134 216 L1164 216" fill="none" stroke="#2E9B4F" stroke-width="2.6" stroke-linejoin="round" marker-end="url(#m2E9B4F)"/>
+<path d="M320 565 L356 565" fill="none" stroke="#D64545" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#mD64545)"/>
+<rect x="40" y="736" width="1520" height="126" rx="14" fill="#FDECEC" stroke="#D64545" stroke-width="1.4"/>
+<text x="60" y="760" font-size="13" fill="#8E1F1F" font-weight="700" text-anchor="start" dominant-baseline="central">WAYS AROUND THE EDGE · ALL CLOSED</text>
+<rect x="60" y="778" width="286" height="70" rx="10" fill="#FFFFFF" stroke="#D64545" stroke-width="1.2"/>
+<text x="203.0" y="800" font-size="15.5" fill="#8E1F1F" font-weight="600" text-anchor="middle" dominant-baseline="central">Direct S3 website URL</text>
+<text x="203.0" y="826" font-size="14" fill="#A03A3A" font-weight="400" text-anchor="middle" dominant-baseline="central">403 · bucket policy</text>
+<rect x="356" y="778" width="286" height="70" rx="10" fill="#FFFFFF" stroke="#D64545" stroke-width="1.2"/>
+<text x="499.0" y="800" font-size="15.5" fill="#8E1F1F" font-weight="600" text-anchor="middle" dominant-baseline="central">Default execute-api URL</text>
+<text x="499.0" y="826" font-size="14" fill="#A03A3A" font-weight="400" text-anchor="middle" dominant-baseline="central">403 · endpoint disabled</text>
+<rect x="652" y="778" width="286" height="70" rx="10" fill="#FFFFFF" stroke="#D64545" stroke-width="1.2"/>
+<text x="795.0" y="800" font-size="15.5" fill="#8E1F1F" font-weight="600" text-anchor="middle" dominant-baseline="central">API call without login</text>
+<text x="795.0" y="826" font-size="14" fill="#A03A3A" font-weight="400" text-anchor="middle" dominant-baseline="central">401 · Cognito authorizer</text>
+<rect x="948" y="778" width="286" height="70" rx="10" fill="#FFFFFF" stroke="#D64545" stroke-width="1.2"/>
+<text x="1091.0" y="800" font-size="15.5" fill="#8E1F1F" font-weight="600" text-anchor="middle" dominant-baseline="central">21st request in 10 s</text>
+<text x="1091.0" y="826" font-size="14" fill="#A03A3A" font-weight="400" text-anchor="middle" dominant-baseline="central">429 · WAF rate limit</text>
+<rect x="1244" y="778" width="286" height="70" rx="10" fill="#FFFFFF" stroke="#D64545" stroke-width="1.2"/>
+<text x="1387.0" y="800" font-size="15.5" fill="#8E1F1F" font-weight="600" text-anchor="middle" dominant-baseline="central">Database on the internet</text>
+<text x="1387.0" y="826" font-size="14" fill="#A03A3A" font-weight="400" text-anchor="middle" dominant-baseline="central">none · not public</text>
+<path d="M190 630 L190 732" fill="none" stroke="#D64545" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#mD64545)"/>
+<text x="1560" y="878" font-size="13" fill="#9AA1AD" text-anchor="end">MockMate · leishaaf.live</text></svg>

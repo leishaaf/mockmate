@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"><defs><marker id="m5B6576" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="#5B6576"/></marker></defs><rect width="1600" height="900" fill="#FFFFFF"/>
+<text x="48" y="46" font-size="30" fill="#1B2230" font-weight="700" text-anchor="start" dominant-baseline="central">MockMate architecture</text>
+<text x="48" y="80" font-size="17" fill="#5B6576" font-weight="400" text-anchor="start" dominant-baseline="central">Every request enters through Cloudflare. Compute and data run serverless on AWS in us-east-2 (Ohio).</text>
+<rect x="620" y="104" width="770" height="752" rx="16" fill="none" stroke="#232F3E" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="1372" y="130" font-size="15" fill="#232F3E" font-weight="600" text-anchor="end" dominant-baseline="central">AWS account · us-east-2 (Ohio)</text>
+<rect x="40" y="380" width="210" height="110" rx="10" fill="#F2F3F5" stroke="#8A93A3" stroke-width="1.6"/>
+<text x="145.0" y="411.0" font-size="19" fill="#303846" font-weight="600" text-anchor="middle" dominant-baseline="central">User</text>
+<text x="145.0" y="434.0" font-size="15" fill="#5B6576" font-weight="400" text-anchor="middle" dominant-baseline="central">Browser · React SPA</text>
+<text x="145.0" y="456.0" font-size="15" fill="#5B6576" font-weight="400" text-anchor="middle" dominant-baseline="central">Mic → text in browser</text>
+<rect x="300" y="232" width="268" height="500" rx="14" fill="#FFF4EA" stroke="#F38020" stroke-width="1.8"/>
+<text x="434" y="262" font-size="20" fill="#8A3E00" font-weight="700" text-anchor="middle" dominant-baseline="central">Cloudflare edge</text>
+<rect x="316" y="290" width="236" height="60" rx="8" fill="#FFFFFF" stroke="#F38020" stroke-width="1"/>
+<text x="434" y="310" font-size="16" fill="#8A3E00" font-weight="600" text-anchor="middle" dominant-baseline="central">DNS</text>
+<text x="434" y="331" font-size="13.5" fill="#9A5A2A" font-weight="400" text-anchor="middle" dominant-baseline="central">custom domain, proxied</text>
+<rect x="316" y="362" width="236" height="60" rx="8" fill="#FFFFFF" stroke="#F38020" stroke-width="1"/>
+<text x="434" y="382" font-size="16" fill="#8A3E00" font-weight="600" text-anchor="middle" dominant-baseline="central">TLS 1.2+</text>
+<text x="434" y="403" font-size="13.5" fill="#9A5A2A" font-weight="400" text-anchor="middle" dominant-baseline="central">HTTPS only (301 redirect)</text>
+<rect x="316" y="434" width="236" height="60" rx="8" fill="#FFFFFF" stroke="#F38020" stroke-width="1"/>
+<text x="434" y="454" font-size="16" fill="#8A3E00" font-weight="600" text-anchor="middle" dominant-baseline="central">Global CDN</text>
+<text x="434" y="475" font-size="13.5" fill="#9A5A2A" font-weight="400" text-anchor="middle" dominant-baseline="central">caches site assets</text>
+<rect x="316" y="506" width="236" height="60" rx="8" fill="#FFFFFF" stroke="#F38020" stroke-width="1"/>
+<text x="434" y="526" font-size="16" fill="#8A3E00" font-weight="600" text-anchor="middle" dominant-baseline="central">DDoS protection</text>
+<text x="434" y="547" font-size="13.5" fill="#9A5A2A" font-weight="400" text-anchor="middle" dominant-baseline="central">Layers 3/4 and 7</text>
+<rect x="316" y="578" width="236" height="60" rx="8" fill="#FFFFFF" stroke="#F38020" stroke-width="1"/>
+<text x="434" y="598" font-size="16" fill="#8A3E00" font-weight="600" text-anchor="middle" dominant-baseline="central">WAF rate limit</text>
+<text x="434" y="619" font-size="13.5" fill="#9A5A2A" font-weight="400" text-anchor="middle" dominant-baseline="central">20 requests / 10 s per IP</text>
+<rect x="316" y="650" width="236" height="60" rx="8" fill="#FFFFFF" stroke="#F38020" stroke-width="1"/>
+<text x="434" y="670" font-size="16" fill="#8A3E00" font-weight="600" text-anchor="middle" dominant-baseline="central">Turnstile</text>
+<text x="434" y="691" font-size="13.5" fill="#9A5A2A" font-weight="400" text-anchor="middle" dominant-baseline="central">human check on start</text>
+<rect x="660" y="130" width="240" height="96" rx="10" fill="#EEF0FF" stroke="#5562D6" stroke-width="1.6"/>
+<text x="780.0" y="154.0" font-size="19" fill="#252B7A" font-weight="600" text-anchor="middle" dominant-baseline="central">Amazon Cognito</text>
+<text x="780.0" y="177.0" font-size="15" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">User pool · hosted login</text>
+<text x="780.0" y="199.0" font-size="15" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">Email/password · Google</text>
+<rect x="660" y="280" width="240" height="96" rx="10" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="780.0" y="304.0" font-size="19" fill="#0B5246" font-weight="600" text-anchor="middle" dominant-baseline="central">S3 static website</text>
+<text x="780.0" y="327.0" font-size="15" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">leishaaf.live bucket</text>
+<text x="780.0" y="349.0" font-size="15" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">Reads only from Cloudflare</text>
+<rect x="660" y="430" width="240" height="96" rx="10" fill="#EEF0FF" stroke="#5562D6" stroke-width="1.6"/>
+<text x="780.0" y="454.0" font-size="19" fill="#252B7A" font-weight="600" text-anchor="middle" dominant-baseline="central">API Gateway (REST)</text>
+<text x="780.0" y="477.0" font-size="15" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">api.leishaaf.live</text>
+<text x="780.0" y="499.0" font-size="15" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">Cognito authorizer · throttle</text>
+<rect x="1000" y="280" width="240" height="96" rx="10" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="1120.0" y="304.0" font-size="19" fill="#0B5246" font-weight="600" text-anchor="middle" dominant-baseline="central">Secrets Manager</text>
+<text x="1120.0" y="327.0" font-size="15" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">Gemini key · Turnstile secret</text>
+<text x="1120.0" y="349.0" font-size="15" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">DB password (rotated)</text>
+<rect x="1000" y="430" width="240" height="96" rx="10" fill="#EEF0FF" stroke="#5562D6" stroke-width="1.6"/>
+<text x="1120.0" y="454.0" font-size="19" fill="#252B7A" font-weight="600" text-anchor="middle" dominant-baseline="central">AWS Lambda</text>
+<text x="1120.0" y="477.0" font-size="15" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">Node.js · TypeScript</text>
+<text x="1120.0" y="499.0" font-size="15" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">1 function · 10 REST routes</text>
+<rect x="660" y="590" width="220" height="96" rx="10" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="770.0" y="614.0" font-size="19" fill="#0B5246" font-weight="600" text-anchor="middle" dominant-baseline="central">Aurora PostgreSQL</text>
+<text x="770.0" y="637.0" font-size="15" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">Serverless v2 · 0–1 ACU</text>
+<text x="770.0" y="659.0" font-size="15" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">Data API · not public</text>
+<rect x="900" y="590" width="220" height="96" rx="10" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="1010.0" y="614.0" font-size="19" fill="#0B5246" font-weight="600" text-anchor="middle" dominant-baseline="central">S3 resumes bucket</text>
+<text x="1010.0" y="637.0" font-size="15" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">Private · encrypted</text>
+<text x="1010.0" y="659.0" font-size="15" fill="#2E6F64" font-weight="400" text-anchor="middle" dominant-baseline="central">Presigned upload · 30 days</text>
+<rect x="1140" y="590" width="220" height="96" rx="10" fill="#EEF0FF" stroke="#5562D6" stroke-width="1.6"/>
+<text x="1250.0" y="614.0" font-size="19" fill="#252B7A" font-weight="600" text-anchor="middle" dominant-baseline="central">Amazon Polly</text>
+<text x="1250.0" y="637.0" font-size="15" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">Text to speech (MP3)</text>
+<text x="1250.0" y="659.0" font-size="15" fill="#4A5196" font-weight="400" text-anchor="middle" dominant-baseline="central">Interviewer voice</text>
+<rect x="660" y="730" width="700" height="96" rx="10" fill="#F5EEFA" stroke="#9157B8" stroke-width="1.6"/>
+<text x="1010.0" y="754.0" font-size="19" fill="#4E2470" font-weight="600" text-anchor="middle" dominant-baseline="central">CloudWatch · X-Ray · SNS</text>
+<text x="1010.0" y="777.0" font-size="15" fill="#6E4A8A" font-weight="400" text-anchor="middle" dominant-baseline="central">EMF custom metrics · dashboard · request traces</text>
+<text x="1010.0" y="799.0" font-size="15" fill="#6E4A8A" font-weight="400" text-anchor="middle" dominant-baseline="central">2 alarms → email · 30-day logs · runbook</text>
+<rect x="1420" y="430" width="160" height="96" rx="10" fill="#F2F3F5" stroke="#8A93A3" stroke-width="1.6"/>
+<text x="1500.0" y="454.0" font-size="17" fill="#303846" font-weight="600" text-anchor="middle" dominant-baseline="central">Google Gemini</text>
+<text x="1500.0" y="476.0" font-size="15" fill="#5B6576" font-weight="400" text-anchor="middle" dominant-baseline="central">LLM API</text>
+<text x="1500.0" y="498.0" font-size="15" fill="#5B6576" font-weight="400" text-anchor="middle" dominant-baseline="central">Questions · scoring</text>
+<path d="M250 435 L296 435" fill="none" stroke="#5B6576" stroke-width="2" stroke-linejoin="round" marker-end="url(#m5B6576)"/>
+<text x="273" y="417" font-size="13" fill="#5B6576" font-weight="400" text-anchor="middle" dominant-baseline="central">HTTPS</text>
+<path d="M145 380 L145 178 L656 178" fill="none" stroke="#5B6576" stroke-width="2" stroke-linejoin="round" marker-end="url(#m5B6576)"/>
+<text x="400" y="162" font-size="14" fill="#5B6576" font-weight="400" text-anchor="middle" dominant-baseline="central">Sign in (hosted login, OAuth)</text>
+<path d="M568 328 L656 328" fill="none" stroke="#5B6576" stroke-width="2" stroke-linejoin="round" marker-end="url(#m5B6576)"/>
+<path d="M568 478 L656 478" fill="none" stroke="#5B6576" stroke-width="2" stroke-linejoin="round" marker-end="url(#m5B6576)"/>
+<path d="M900 478 L996 478" fill="none" stroke="#5B6576" stroke-width="2" stroke-linejoin="round" marker-end="url(#m5B6576)"/>
+<path d="M1120 430 L1120 380" fill="none" stroke="#5B6576" stroke-width="2" stroke-linejoin="round" marker-end="url(#m5B6576)"/>
+<path d="M1240 478 L1416 478" fill="none" stroke="#5B6576" stroke-width="2" stroke-linejoin="round" marker-end="url(#m5B6576)"/>
+<path d="M1120 526 L1120 560 M770 560 L1250 560" fill="none" stroke="#5B6576" stroke-width="2"/>
+<path d="M770 560 L770 586" fill="none" stroke="#5B6576" stroke-width="2" stroke-linejoin="round" marker-end="url(#m5B6576)"/>
+<path d="M1010 560 L1010 586" fill="none" stroke="#5B6576" stroke-width="2" stroke-linejoin="round" marker-end="url(#m5B6576)"/>
+<path d="M1250 560 L1250 586" fill="none" stroke="#5B6576" stroke-width="2" stroke-linejoin="round" marker-end="url(#m5B6576)"/>
+<text x="40" y="560" font-size="15" fill="#1B2230" font-weight="600" text-anchor="start" dominant-baseline="central">Legend</text>
+<rect x="40" y="580" width="22" height="20" rx="4" fill="#FFF4EA" stroke="#F38020" stroke-width="1.6"/>
+<text x="74" y="590" font-size="15" fill="#5B6576" font-weight="400" text-anchor="start" dominant-baseline="central">Cloudflare edge</text>
+<rect x="40" y="610" width="22" height="20" rx="4" fill="#EEF0FF" stroke="#5562D6" stroke-width="1.6"/>
+<text x="74" y="620" font-size="15" fill="#5B6576" font-weight="400" text-anchor="start" dominant-baseline="central">AWS compute, API, identity</text>
+<rect x="40" y="640" width="22" height="20" rx="4" fill="#E7F6F2" stroke="#1F9E89" stroke-width="1.6"/>
+<text x="74" y="650" font-size="15" fill="#5B6576" font-weight="400" text-anchor="start" dominant-baseline="central">AWS data and storage</text>
+<rect x="40" y="670" width="22" height="20" rx="4" fill="#F2F3F5" stroke="#8A93A3" stroke-width="1.6"/>
+<text x="74" y="680" font-size="15" fill="#5B6576" font-weight="400" text-anchor="start" dominant-baseline="central">User and external AI</text>
+<rect x="40" y="700" width="22" height="20" rx="4" fill="#F5EEFA" stroke="#9157B8" stroke-width="1.6"/>
+<text x="74" y="710" font-size="15" fill="#5B6576" font-weight="400" text-anchor="start" dominant-baseline="central">Observability</text>
+<text x="1560" y="878" font-size="13" fill="#9AA1AD" text-anchor="end">MockMate · leishaaf.live</text></svg>
