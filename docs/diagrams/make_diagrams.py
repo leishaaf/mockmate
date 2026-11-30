@@ -400,7 +400,21 @@ def er():
     s.save("05-data-model")
 
 
+# ---------------------------------------------------------------- 0. Title / logo
+def title():
+    # Matches the site header: "MockMate" in indigo-700, semibold
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">'
+        f'<rect width="{W}" height="{H}" fill="#FFFFFF"/>'
+        f'<text x="{W/2}" y="{H/2}" font-size="170" font-weight="600" letter-spacing="-3" text-anchor="middle" '
+        f'dominant-baseline="central" fill="#4338CA">MockMate</text>'
+        f'</svg>'
+    )
+    (OUT / "00-title.svg").write_text(svg)
+
+
 if __name__ == "__main__":
+    title()
     architecture()
     flow_start()
     flow_answer()
