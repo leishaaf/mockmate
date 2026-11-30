@@ -214,27 +214,49 @@ def flow_start():
 
 
 def flow_answer():
-    lanes = [("Browser", "ext", "React SPA"), ("Cloudflare", "edge", "edge"), ("API Gateway", "aws", "REST"),
-             ("Lambda", "aws", "backend"), ("Aurora", "data", "PostgreSQL"), ("Gemini", "ext", "LLM API"),
-             ("Polly", "aws", "text to speech")]
-    E = {1: "rate limit · DDoS", 2: "JWT verified"}
-    steps = [
-        dict(**{"from": 0, "to": 0}, label="you speak → live transcript (Web Speech API)"),
-        dict(**{"from": 0, "to": 3}, label="POST /interviews/{id}/answers { transcript }", via=[1, 2], notes=E),
-        dict(**{"from": 3, "to": 4}, label="save answer", kind="data"),
-        dict(**{"from": 3, "to": 5}, label="grade answer, decide follow-up"),
-        dict(**{"from": 5, "to": 3}, label="scores 1–10 + tips (JSON, clamped)", dash=True),
-        dict(**{"from": 3, "to": 4}, label="save feedback (+ follow-up question)", kind="data"),
-        dict(**{"from": 3, "to": 0}, label="201 · feedback + next question", dash=True),
-        dict(**{"from": 0, "to": 3}, label="POST /speech { question text }", via=[1, 2]),
-        dict(**{"from": 3, "to": 6}, label="synthesize speech (voice: Matthew)"),
-        dict(**{"from": 6, "to": 3}, label="MP3 audio", dash=True),
-        dict(**{"from": 3, "to": 0}, label="base64 MP3", dash=True),
-        dict(**{"from": 0, "to": 0}, label="play the question at your chosen speed"),
-    ]
-    sequence("03-flow-answer", "Data flow: answering a question",
-             "The adaptive loop. Gemini can add one follow-up per question, and Polly speaks every question aloud.",
-             lanes, steps)
+    s = Svg("Data flow: answering a question",
+            "What happens each time you answer. Steps 1 to 8, left to right, then back to you.")
+    s.header()
+
+    def step(x, y, w, h, kind, n, title, lines):
+        s.box(x, y, w, h, kind, title, lines, tsize=24, lsize=18, rx=12)
+        s.add(f'<circle cx="{x+30}" cy="{y+30}" r="19" fill="{INK}"/>')
+        s.text(x + 30, y + 31, str(n), 18, "#FFFFFF", 700)
+
+    BW, BH = 340, 150
+    xs = [40, 440, 840, 1220]
+    step(xs[0], 160, BW, BH, "ext", 1, "You speak", ["Browser turns your voice", "into text (Web Speech API)"])
+    step(xs[1], 160, BW, BH, "edge", 2, "Cloudflare", ["HTTPS · DDoS protection", "rate limit (20 per 10 s)"])
+    step(xs[2], 160, BW, BH, "aws", 3, "API Gateway", ["Cognito login check (JWT)", "throttle 10 requests/s"])
+    step(xs[3], 160, BW, BH, "aws", 4, "Lambda", ["Runs the answer route", "and coordinates steps 5–7"])
+    for a, b in ((0, 1), (1, 2), (2, 3)):
+        s.arrow([(xs[a] + BW, 235), (xs[b] - 6, 235)], width=3)
+
+    y2 = 470
+    step(xs[1], y2, BW, BH, "data", 5, "Aurora", ["Saves your answer,", "then the scores and tips"])
+    step(xs[2], y2, BW, BH, "ext", 6, "Gemini", ["Scores 1–10 with tips", "and decides on a follow-up"])
+    step(xs[3], y2, BW, BH, "aws", 7, "Polly", ["Reads the next question", "aloud (MP3 voice)"])
+    lx = xs[3] + BW / 2
+    s.add(f'<path d="M{lx} {160+BH} L{lx} 400 M{xs[1]+BW/2} 400 L{lx} 400" fill="none" stroke="{LINE}" stroke-width="3"/>')
+    for x in (xs[1] + BW / 2, xs[2] + BW / 2, lx):
+        s.arrow([(x, 400), (x, y2 - 6)], width=3)
+
+    # Return path
+    G = K["good"][1]
+    bx = xs[0] + BW / 2
+    s.arrow([(lx, y2 + BH), (lx, 690), (bx, 690), (bx, 160 + BH + 8)], G, width=3.5)
+    s.add(f'<circle cx="{(bx+lx)/2 - 330}" cy="690" r="19" fill="{G}"/>')
+    s.text((bx + lx) / 2 - 330, 691, "8", 18, "#FFFFFF", 700)
+    s.text((bx + lx) / 2 - 300, 728, "Back to you: feedback, the next question and its voice. The browser plays it.",
+           19, K["good"][2], 600, "start")
+
+    # Follow-up note
+    s.add(f'<rect x="40" y="770" width="1520" height="76" rx="12" fill="{K["obs"][0]}" stroke="{K["obs"][1]}" stroke-width="1.4"/>')
+    s.text(64, 796, "Adaptive", 18, K["obs"][2], 700, "start")
+    s.text(64, 823, "If your answer is vague, Gemini writes one follow-up question and it becomes your next question.",
+           17, K["obs"][3], 400, "start")
+    s.text(1536, 809, "If Gemini fails: backup scoring, the interview continues", 15, K["obs"][3], 500, "end")
+    s.save("03-flow-answer")
 
 
 # ---------------------------------------------------------------- 4. Security topology
